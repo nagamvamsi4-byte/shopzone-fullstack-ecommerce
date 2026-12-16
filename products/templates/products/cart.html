@@ -1,0 +1,60 @@
+
+{% extends 'products/base.html' %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+
+<h1>My Shopping Cart</h1>
+
+{% for item in cart_items %}
+
+    <h2>{{ item.product.name }}</h2>
+
+    {% if item.product.image %}
+        <img src="{{ item.product.image.url }}" width="120">
+    {% endif %}
+
+    <p>Price: ₹{{ item.product.price }}</p>
+
+    <!-- Update Quantity -->
+    <form method="POST" action="{% url 'update_cart' item.product.id %}">
+        {% csrf_token %}
+
+        <label>Quantity:</label>
+
+        <input
+            type="number"
+            name="quantity"
+            value="{{ item.quantity }}"
+            min="0"
+        >
+
+        <button type="submit">Update</button>
+    </form>
+
+    <!-- Remove Product -->
+    <form method="POST" action="{% url 'remove_from_cart' item.product.id %}">
+        {% csrf_token %}
+        <button type="submit">Remove</button>
+    </form>
+
+    <p>Item Total: ₹{{ item.item_total }}</p>
+
+    <hr>
+
+{% empty %}
+
+    <p>Your cart is empty.</p>
+
+{% endfor %}
+
+<h2>Grand Total: ₹{{ total }}</h2>
+
+<a href="/">Continue Shopping</a>
+
+{% if cart_items %}
+    <a href="{% url 'checkout' %}">Proceed to Checkout</a>
+{% endif %}
+
+{% endblock %}

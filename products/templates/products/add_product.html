@@ -1,0 +1,19 @@
+
+<h1>Add Product</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Product Name">
+
+    <input type="number" name="price" placeholder="Price">
+
+    <textarea name="description"></textarea>
+
+    <input type="number" name="stock" placeholder="Stock">
+
+    <label>Product Image:</label>
+    <input type="file" name="image" accept="image/*">
+
+    <button type="submit">Add Product</button>
+</form>
