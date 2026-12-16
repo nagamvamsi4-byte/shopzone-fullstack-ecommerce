@@ -1,0 +1,39 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+venv_mysql/
+.venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# User uploads
+media/
+
+# Database files
+*.sqlite3
+*.sql
+*.dump
+
+# Testing and cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
